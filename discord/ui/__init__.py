@@ -29,3 +29,5 @@ from .file_upload import *
 from .radio import *
 from .checkbox import *
 from .color_picker import *
+from .collapsible import *
+from .collapsible_item import *
