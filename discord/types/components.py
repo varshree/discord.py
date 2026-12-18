@@ -30,7 +30,7 @@ from typing_extensions import NotRequired
 from .emoji import PartialEmoji
 from .channel import ChannelType
 
-ComponentType = Literal[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 17, 18, 19, 21, 22, 23]
+ComponentType = Literal[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 17, 18, 19, 21, 22, 23, 28]
 ButtonStyle = Literal[1, 2, 3, 4, 5, 6]
 TextStyle = Literal[1, 2]
 DefaultValueType = Literal['user', 'role', 'channel']
@@ -233,6 +233,12 @@ class CheckboxComponent(ComponentBase):
     custom_id: str
     default: NotRequired[bool]
 
+class ColorPickerComponent(ComponentBase):
+    type: Literal[28]
+    custom_id: str
+    required: NotRequired[bool]
+    default: NotRequired[int]
+
 
 ActionRowChildComponent = Union[ButtonComponent, SelectMenu, TextInput]
 ContainerChildComponent = Union[
@@ -244,6 +250,7 @@ ContainerChildComponent = Union[
     SectionComponent,
     SeparatorComponent,
     ThumbnailComponent,
+    ColorPickerComponent
 ]
 LabelChildComponent = Union[
     TextInput,
